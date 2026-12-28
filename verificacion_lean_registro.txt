@@ -1,0 +1,17 @@
+EXIT_CODE_EXTRACT: 0
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS: 0
+--- Teorema767CotaKAN17mG25.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_42.cota_KA_sq_en_N17_mG25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- Teorema767CotaKAN17mG25Verificado.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_42.cota_KA_sq_en_N17_mG25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema767.puente_identidad_conica_N17_mG25' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema767.encajonamiento_completo_N17_mG25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema767.conica_reducida_1800_y_cota_F43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema767.cierre_F25_mG25_767' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema767.agudeza_y_necesidad_767' does not depend on any axioms
+'MILO.Teorema767.teorema_maestro_767' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+VERIFICACION FORMAL EN LEAN 4.36.0 — TEOREMA #767 DE MILO (cota_KA_sq_en_N17_mG25)
+==================================================================================
+
+Fecha local (Honda, Tolima, Colombia): 2026-12-27
+Autor: Guillermo Antonio Rojas Aviles — Proyecto MILO
+Identificador canonico: CuadradosMagicos3x3.Nivel3.Seccion8_42.cota_KA_sq_en_N17_mG25
+Origen en FORMAL_N3: F:\DEMOSTRACION\FORMAL_N3\AuditoriaSeccion8_42.lean (lineas 34-40)
+Toolchain: leanprover/lean4:v4.36.0
+Modo de ejecucion: en serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+RESULTADO DE COMPILACION
+------------------------
+- Teorema767CotaKAN17mG25.lean          : EXIT_CODE = 0 (0 errores, 0 advertencias)
+- Teorema767CotaKAN17mG25Verificado.lean: EXIT_CODE = 0 (0 errores, 0 advertencias)
+- Presencia de sorry / sorryAx          : 0
+- Presencia de native_decide            : 0
+- Axiomas no estandar                   : 0
+
+AUDITORIA DE AXIOMAS (#print axioms)
+------------------------------------
+1. CuadradosMagicos3x3.Nivel3.Seccion8_42.cota_KA_sq_en_N17_mG25
+   -> [propext, Classical.choice, Quot.sound]
+2. MILO.Teorema767.puente_identidad_conica_N17_mG25
+   -> [propext, Quot.sound]
+3. MILO.Teorema767.encajonamiento_completo_N17_mG25
+   -> [propext, Classical.choice, Quot.sound]
+4. MILO.Teorema767.conica_reducida_1800_y_cota_F43
+   -> [propext, Classical.choice, Quot.sound]
+5. MILO.Teorema767.cierre_F25_mG25_767
+   -> [propext, Classical.choice, Quot.sound]
+6. MILO.Teorema767.agudeza_y_necesidad_767
+   -> does not depend on any axioms (0 axiomas)
+7. MILO.Teorema767.teorema_maestro_767
+   -> [propext, Classical.choice, Quot.sound]
+
+CONTRASTE INDEPENDIENTE EN SYMPY 1.14.0
+---------------------------------------
+- Identidades exactas: KA^2 + LA^2 = 17*F^2; 25*u^2 + 8*LA^2 = 128*F^2; 1800*u96^2 + l4^2 = F^2 (OK)
+- Saturacion del borde del Teorema #767: 25*2601 = 9*85^2 + 0^2 = 153*425, 85^2 = 17*425 (OK)
+- Optimalidad de F >= 43: 1800*1^2 + 7^2 = 1849 = 43^2 (42^2 = 1764 < 1800 < 1849 = 43^2) (OK)
+- Soluciones primitivas impares con u96 = 1, F <= 500: (1, 7, 43), (1, 41, 59), (1, 223, 227), (1, 449, 451)
+- Estado SymPy: SYMPY_767_ALL_OK

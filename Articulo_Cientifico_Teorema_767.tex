@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip
+}
+
+\title{\textbf{Cota Cuadr\'atica Exacta $K_A^2 < 17 F^2$, C\'onica Reducida $1800 u_{96}^2 + l_4^2 = F^2$ y Cierre de $F = 25$ en $N_* = 17, m_G = 25$}\\[0.4em]
+\large Teorema \#767 del \'Indice Maestro de MILO (\texttt{cota\_KA\_sq\_en\_N17\_mG25})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{27 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco de la investigaci\'on del Proyecto MILO sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales, demostramos y formalizamos en Lean~4.36.0 el Teorema~\#767 (\path{cota_KA_sq_en_N17_mG25}), perteneciente a la Secci\'on~8.42 del Nivel~3 ($N_3$, centros triprimos $L = p^a q^b r^c$, r\'egimen $N_* = 17$ con multiplicidad $m_G = 25$). El teorema establece de forma exacta que de la ecuaci\'on de norma $25 G = 9 K_A^2 + L_A^2$ y de la ventana $25 G < 153 F_2$ se deduce incondicionalmente $K_A^2 < 17 F_2$. Al enlazar esta cota con las identidades exactas de la Secci\'on~8.42 ($25 G = 17 F^2 + 8 K_A^2$ y $G = \tilde u^2 + F^2$), obtenemos el encajonamiento completo $F^2 < K_A^2 < 17 F^2$ y $L_A^2 < 16 F^2$, la c\'onica reducida $1800 u_{96}^2 + l_4^2 = F^2$ con la cota \'optima $F \ge 43$ (saturada exactamente por $1800 \cdot 1^2 + 7^2 = 43^2$) y el cierre incondicional de $m_G = 25$ en $F = 25$. Todos los resultados fueron contrastados en SymPy~1.14.0 y certificados en Lean~4.36.0 con $0$~\path{sorry}.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos de cuadrados, problema $9/9$, Nivel~3 ($N_3$), c\'onicas diof\'anticas, r\'egimen $N_* = 17$, multiplicidad $m_G = 25$, Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico de cuadrados $3\times 3$ (problema $9/9$) pregunta si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados $+z^2 > 0$ ($z \in \mathbb{Z}_{>0}$) forman una matriz $3\times 3$ primitiva con las ocho sumas m\'agicas (tres filas, tres columnas y dos diagonales) iguales a $3E$, donde $E = L^2$. Los antecedentes cl\'asicos y contempor\'aneos incluyen a Bremner~\cite{bremner1999}, Cain~\cite{cain2022}, Rome--Yamagishi~\cite{romeyamagishi2023} y Auel--Singer~\cite{auelsinger2024}.
+
+En el Proyecto MILO, los niveles $N_1$ ($\omega(L) = 1$) y $N_2$ ($\omega(L) = 2$) est\'an cerrados, y la investigaci\'on se concentra en el Nivel~3 ($N_3$, centros triprimos $L = p^a q^b r^c$). En la rama $c = 2$ con el primer valor admisible $N_* = 17 \equiv 1 \pmod 8$ y $z = 1$, la Secci\'on~8.42 estudia los cuatro valores residuales $m_G > 1$ ($m_G \in \{25, 89, 137, 145\}$), en particular $m_G = 25$, donde la norma del bloque acoplado satisface $25 G = 9 K_A^2 + L_A^2$ y la cota de ventana impone $25 G < 153 F_2$ (con $F_2 = F^2$).
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#767, \path{cota_KA_sq_en_N17_mG25}).}
+\emph{Para cualesquiera enteros $G, K_A, L_A, F_2 \in \mathbb{Z}$, si}
+\[
+  25 G = 9 K_A^2 + L_A^2 \qquad \text{y} \qquad 25 G < 153 F_2,
+\]
+\emph{entonces necesariamente}
+\[
+  K_A^2 < 17 F_2.
+\]
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#767 y sus motores estructurales cierran incondicionalmente el caso $m_G = 25$ para todo $F \le 42$ (en particular $F = 25$) en el r\'egimen $N_* = 17, z = 1$ de la rama $c = 2$, y acotan cualquier posible soluci\'on con $F \ge 43$ al intervalo $F^2 < K_A^2 < 17 F^2$, $L_A^2 < 16 F^2$ y a la c\'onica $1800 u_{96}^2 + l_4^2 = F^2$. No afirman por s\'i solos el cierre de $m_G = 25$ para $F \ge 43$, ni el cierre de $m_G = 1$ en $N_* = 17$, ni el cierre global de $N_3$ ni del problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Reducci\'on diof\'antica y c\'onica exacta en $N_* = 17, m_G = 25$}
+
+La demostraci\'on directa del Teorema~\#767 es inmediata pero decisiva: como $L_A \in \mathbb{Z}$, su cuadrado satisface $L_A^2 \ge 0$, por lo que
+\[
+  9 K_A^2 \le 9 K_A^2 + L_A^2 = 25 G < 153 F_2 = 9 \cdot (17 F_2).
+\]
+Dividiendo la desigualdad estricta por $9 > 0$ se obtiene $K_A^2 < 17 F_2$.
+
+Su fuerza estructural aparece al acoplarla con las tres identidades simult\'aneas de la Secci\'on~8.42 en $N_* = 17, m_G = 25$:
+\[
+  25 G = 9 K_A^2 + L_A^2, \qquad 25 G = 17 F^2 + 8 K_A^2, \qquad G = \tilde u^2 + F^2.
+\]
+Igualando las dos expresiones de $25 G$ resulta la suma de cuadrados $K_A^2 + L_A^2 = 17 F^2$. Sustituyendo $G = \tilde u^2 + F^2$ y $K_A^2 = 17 F^2 - L_A^2$ en $25 G = 17 F^2 + 8 K_A^2$ se obtienen en un solo paso las dos relaciones de c\'onica (Motor~1, \path{puente_identidad_conica_N17_mG25}):
+\begin{align*}
+  25 \tilde u^2 + 8 L_A^2 &= 128 F^2, \\
+  25 \tilde u^2 + 8 F^2 &= 8 K_A^2.
+\end{align*}
+Cuando $\tilde u \ne 0$ y $L_A \ne 0$, tenemos $\tilde u^2 > 0$ y $L_A^2 > 0$. De $K_A^2 = 17 F^2 - L_A^2 < 17 F^2$ se verifica $25 G = 153 F^2 - 8 L_A^2 < 153 F^2$, de modo que el Teorema~\#767 se aplica con $F_2 = F^2$ y, combinado con $8 K_A^2 = 8 F^2 + 25 \tilde u^2 > 8 F^2$, entrega el encajonamiento doble exacto (Motor~2, \path{encajonamiento_completo_N17_mG25}):
+\[
+  F^2 < K_A^2 < 17 F^2 \qquad \text{y} \qquad L_A^2 < 16 F^2.
+\]
+
+\section{C\'onica reducida $1800 u_{96}^2 + l_4^2 = F^2$, optimalidad de $F \ge 43$ y cierre de $F = 25$}
+
+Tras la cascada $2$-\'adica y $3$-\'adica de la Secci\'on~8.42, toda soluci\'on no trivial cumple $96 \mid \tilde u$ y $4 \mid L_A$. Escribiendo $\tilde u = 96 u_{96}$ y $L_A = 4 l_4$ con $u_{96} \ne 0$, la c\'onica $25 \tilde u^2 + 8 L_A^2 = 128 F^2$ se simplifica por el factor exacto $128$ (pues $25 \cdot 96^2 = 230\,400 = 128 \cdot 1800$ y $8 \cdot 4^2 = 128$):
+\[
+  1800 u_{96}^2 + l_4^2 = F^2.
+\]
+Como $u_{96} \ne 0$, se tiene $u_{96}^2 \ge 1$ y $l_4^2 \ge 0$, luego $F^2 \ge 1800$. Adem\'as $1800$ no es un cuadrado perfecto ($42^2 = 1764 < 1800 < 1849 = 43^2$), por lo que necesariamente $F^2 > 1800$ y, para $F \ge 0$, $F \ge 43$ (Motor~3, \path{conica_reducida_1800_y_cota_F43}). En particular, $F = 25$ queda cerrado incondicionalmente (Motor~4, \path{cierre_F25_mG25_767}).
+
+Dos testigos aritm\'eticos exactos, certificados con $0$ axiomas en \path{agudeza_y_necesidad_767} y contrastados en SymPy~1.14.0, demuestran que ambas cotas son \'optimas:
+\begin{itemize}
+  \item \textbf{Necesidad de la desigualdad estricta en el Teorema~\#767:} para $(G, K_A, L_A, F_2) = (2601, 85, 0, 425)$ se cumple $25 \cdot 2601 = 65\,025 = 9 \cdot 85^2 + 0^2 = 153 \cdot 425$, y exactamente $K_A^2 = 85^2 = 7225 = 17 \cdot 425 = 17 F_2$. Al relajar $<$ por $\le$, la cota estricta falla.
+  \item \textbf{Optimalidad exacta de $F \ge 43$:} en la c\'onica reducida $1800 u_{96}^2 + l_4^2 = F^2$, el par $(u_{96}, l_4) = (1, 7)$ satisface $1800 \cdot 1^2 + 7^2 = 1849 = 43^2$, alcanzando el umbral $F = 43$ con exactitud.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|l|}
+\hline
+$u_{96}$ & $l_4$ & $F$ & $1800 u_{96}^2 + l_4^2 = F^2$ & Observaci\'on aritm\'etica \\
+\hline
+$1$ & $7$   & $43$  & $1800 + 49 = 1849 = 43^2$       & M\'inimo absoluto (satura $F \ge 43$) \\
+$1$ & $41$  & $59$  & $1800 + 1681 = 3481 = 59^2$     & Segunda soluci\'on primitiva impar \\
+$1$ & $223$ & $227$ & $1800 + 49\,729 = 51\,529 = 227^2$ & Tercera soluci\'on primitiva impar \\
+$1$ & $449$ & $451$ & $1800 + 201\,601 = 203\,401 = 451^2$ & Cuarta soluci\'on primitiva impar \\
+\hline
+\end{tabular}
+\tablacaption{Primeras soluciones primitivas impares de la c\'onica reducida $1800 u_{96}^2 + l_4^2 = F^2$ con $u_{96} = 1$, verificadas en SymPy~1.14.0.}
+\end{center}
+
+En el contexto global de la Secci\'on~8.42, el caso $m_G = 25$ forma parte de los cuatro valores residuales $m_G > 1$ de $N_* = 17, z = 1$ ($m_G \in \{25, 89, 137, 145\}$), gobernados todos por la identidad maestra $m_G \tilde u^2 + 8 L_A^2 = (153 - m_G) F^2$. La siguiente tabla resume las cuatro c\'onicas reducidas resultantes y su efecto inmediato sobre $F = 25$ ($F^2 = 625$):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|l|l|l|}
+\hline
+$m_G$ & C\'onica reducida exacta & Ventana de $K_A^2$ & Descarte en $F = 25$ ($F^2 = 625$) \\
+\hline
+$25$  & $1800 u_{96}^2 + l_4^2 = F^2$ & $F^2 < K_A^2 < 17 F^2$   & $625 \le 1800$ (umbral $F \ge 43$) \\
+$89$  & $89 u_8^2 + 8 l_8^2 = F^2$    & $9 F^2 < K_A^2 < 17 F^2$ & $u_8^2 = 1 \Rightarrow l_8^2 = 67 \notin \square$ \\
+$137$ & $137 u_4^2 + 8 l_4^2 = F^2$   & $15 F^2 < K_A^2 < 17 F^2$ & $u_4^2 = 1 \Rightarrow l_4^2 = 61 \notin \square$ \\
+$145$ & $10440 u_{24}^2 + L_A^2 = F^2$ & $16 F^2 < K_A^2 < 17 F^2$ & $625 \le 10440$ (umbral $F \ge 103$) \\
+\hline
+\end{tabular}
+\tablacaption{Las cuatro c\'onicas reducidas exactas de $N_* = 17, z = 1$ ($m_G > 1$) en la Secci\'on~8.42 y su cierre conjunto de $F = 25$.}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0}
+
+Los dos archivos autocontenidos del paquete (\path{Teorema767CotaKAN17mG25.lean} para el extracto puro y el objetivo Lake
+\path{Teorema767CotaKAN17mG25Verificado.lean} para los motores estructurales) compilaron en serie con Lean~4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) con \path{EXIT_CODE_EXTRACT = 0}, \path{EXIT_CODE_VERIFICADO = 0}, $0$ errores, $0$ advertencias, $0$~\path{sorry}, $0$~\path{sorryAx} y sin \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{5.5cm}|p{5.2cm}|p{3.9cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas (\path{#print axioms}) \\
+\hline
+\path{cota_KA_sq_en_N17_mG25} & Teorema \#767: $K_A^2 < 17 F_2$ & \path{[propext, Choice, Quot]} \\
+\path{puente_identidad_conica_N17_mG25} & $K_A^2 + L_A^2 = 17 F^2$ y c\'onica $25 \tilde u^2 + 8 L_A^2 = 128 F^2$ & \path{[propext, Quot]} \\
+\path{encajonamiento_completo_N17_mG25} & $F^2 < K_A^2 < 17 F^2$ y $L_A^2 < 16 F^2$ & \path{[propext, Choice, Quot]} \\
+\path{conica_reducida_1800_y_cota_F43} & $1800 u_{96}^2 + l_4^2 = F^2$, $1800 < F^2$ y $43 \le F$ & \path{[propext, Choice, Quot]} \\
+\path{cierre_F25_mG25_767} & Cierre incondicional de $F = 25$ en $m_G = 25$ & \path{[propext, Choice, Quot]} \\
+\path{agudeza_y_necesidad_767} & Borde $(2601,85,0,425)$ y $1800 \cdot 1^2 + 7^2 = 43^2$ & $0$ axiomas \\
+\path{teorema_maestro_767} & S\'intesis unificada del paquete \#767 & \path{[propext, Choice, Quot]} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y auditor\'ia de axiomas en Lean~4.36.0 (\path{Choice} abrevia \path{Classical.choice}; \path{Quot} abrevia \path{Quot.sound}).}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999}
+A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+
+\bibitem{cain2022}
+J.~Cain, \emph{Modular constraints on $3\times 3$ magic squares of squares}, manuscrito de investigaci\'on (2022).
+
+\bibitem{romeyamagishi2023}
+N.~Rome y S.~Yamagishi, \emph{On the existence of magic squares of squares}, preprint arXiv (2023).
+
+\bibitem{auelsinger2024}
+A.~Auel y A.~Singer, \emph{Geometry of magic squares of squares}, notas de seminario (2024).
+
+\bibitem{milo_formal}
+G.~A.~Rojas Avil\'es, Proyecto MILO, \path{FORMAL_N3/AuditoriaSeccion8_42.lean} (Secci\'on~8.42, l\'ineas 34--40), Honda, Tolima, Colombia (2026).
+
+\bibitem{milo_demo}
+G.~A.~Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#767 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_767.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

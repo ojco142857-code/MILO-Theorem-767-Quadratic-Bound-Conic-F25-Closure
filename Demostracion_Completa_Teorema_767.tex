@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip
+}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#767 de MILO}\\[0.4em]
+\large Cota Cuadr\'atica $K_A^2 < 17 F^2$, C\'onica Reducida $1800 u_{96}^2 + l_4^2 = F^2$ y Cierre de $F = 25$ en $N_* = 17, m_G = 25$}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{27 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, autocontenida y verificada en Lean~4.36.0 y SymPy~1.14.0, del \textbf{Teorema \#767} del \'Indice Maestro del Proyecto MILO (\path{CuadradosMagicos3x3.Nivel3.Seccion8_42.cota_KA_sq_en_N17_mG25}, Secci\'on~8.42, \path{FORMAL_N3/AuditoriaSeccion8_42.lean}, l\'ineas 34--40).
+
+En el problema $9/9$ estrictamente positivo se busca un cuadrado m\'agico $3\times 3$ primitivo de nueve cuadrados enteros positivos distintos $+z^2 > 0$ ($z \in \mathbb{Z}_{>0}$) con las ocho sumas iguales a $3E$, donde $E = L^2$. Dentro del Nivel~3 ($N_3$, centros triprimos $L = p^a q^b r^c$), la Secci\'on~8.42 analiza el primer valor admisible $N_* = 17 \equiv 1 \pmod 8$ con $z = 1$ y sus cuatro multiplicidades residuales $m_G \in \{25, 89, 137, 145\}$. El primer caso de esa familia es $m_G = 25$, donde los par\'ametros acoplados $(G, \tilde u, K_A, L_A, F)$ obedecen las relaciones exactas
+\[
+  25 G = 9 K_A^2 + L_A^2, \qquad 25 G = 17 F^2 + 8 K_A^2, \qquad G = \tilde u^2 + F^2.
+\]
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#767.}
+\emph{Sean $G, K_A, L_A, F_2 \in \mathbb{Z}$ enteros tales que}
+\[
+  25 G = 9 K_A^2 + L_A^2 \qquad \text{y} \qquad 25 G < 153 F_2.
+\]
+\emph{Entonces se verifica incondicionalmente la cota cuadr\'atica estricta}
+\[
+  K_A^2 < 17 F_2.
+\]
+
+\medskip
+\noindent\textbf{Motores estructurales formalizados en el paquete verificado.}
+Junto al extracto puro del Teorema~\#767, formalizamos seis motores estructurales en el m\'odulo \path{Teorema767CotaKAN17mG25Verificado.lean}:
+\begin{enumerate}
+  \item \path{puente_identidad_conica_N17_mG25}: deducci\'on simult\'anea de $K_A^2 + L_A^2 = 17 F^2$, $25 \tilde u^2 + 8 L_A^2 = 128 F^2$ y $25 \tilde u^2 + 8 F^2 = 8 K_A^2$.
+  \item \path{encajonamiento_completo_N17_mG25}: bajo $\tilde u \ne 0$ y $L_A \ne 0$, deduce $F^2 < K_A^2 < 17 F^2$ y $L_A^2 < 16 F^2$ invocando directamente el Teorema~\#767.
+  \item \path{conica_reducida_1800_y_cota_F43}: bajo $\tilde u = 96 u_{96}$ ($u_{96} \ne 0$) y $L_A = 4 l_4$, deduce $1800 u_{96}^2 + l_4^2 = F^2$, $1800 < F^2$ y, para $F \ge 0$, $43 \le F$.
+  \item \path{cierre_F25_mG25_767}: exclusi\'on incondicional de $m_G = 25$ en $F = 25, N_* = 17$.
+  \item \path{agudeza_y_necesidad_767} ($0$ axiomas): saturaci\'on del borde $25 \cdot 2601 = 9 \cdot 85^2 + 0^2 = 153 \cdot 425$ y optimalidad exacta $1800 \cdot 1^2 + 7^2 = 43^2$.
+  \item \path{teorema_maestro_767}: s\'intesis unificada del paquete.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#767 y sus motores cierran incondicionalmente el caso $m_G = 25$ para todo $0 \le F \le 42$ (en particular $F = 25$) en $N_* = 17, z = 1$ de la rama $c = 2$, y reducen toda eventual soluci\'on con $F \ge 43$ a la c\'onica $1800 u_{96}^2 + l_4^2 = F^2$ dentro de $F^2 < K_A^2 < 17 F^2$. No cierran por s\'i solos $m_G = 25$ para $F \ge 43$, ni $m_G = 1$, ni el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostraci\'on directa del Teorema \#767}
+
+Sean $G, K_A, L_A, F_2 \in \mathbb{Z}$ con $25 G = 9 K_A^2 + L_A^2$ y $25 G < 153 F_2$.
+
+\begin{enumerate}
+  \item \textbf{No negatividad de $L_A^2$:} para todo entero $L_A \in \mathbb{Z}$, si $L_A \ge 0$ entonces $L_A^2 = L_A \cdot L_A \ge 0$; si $L_A < 0$, entonces $-L_A > 0$ y $L_A^2 = (-L_A)(-L_A) \ge 0$. Por tanto $0 \le L_A^2$.
+  \item \textbf{Acotaci\'on de $9 K_A^2$:} sumando $9 K_A^2$ a $0 \le L_A^2$ y sustituyendo las dos hip\'otesis:
+  \[
+    9 K_A^2 \le 9 K_A^2 + L_A^2 = 25 G < 153 F_2.
+  \]
+  \item \textbf{Factorizaci\'on exacta por $9$:} como $153 = 9 \cdot 17$, se tiene $9 K_A^2 < 9 \cdot (17 F_2)$, es decir $9 (17 F_2 - K_A^2) > 0$. Al ser $9 > 0$, resulta $17 F_2 - K_A^2 > 0$, lo que equivale a
+  \[
+    K_A^2 < 17 F_2.
+  \]
+\end{enumerate}
+
+Observaci\'on de agudeza: la desigualdad estricta $25 G < 153 F_2$ es estrictamente necesaria. Si se debilita a $25 G \le 153 F_2$, el testigo entero exacto $(G, K_A, L_A, F_2) = (2601, 85, 0, 425)$ satisface
+\[
+  25 \cdot 2601 = 65\,025 = 9 \cdot 85^2 + 0^2 = 153 \cdot 425,
+\]
+pero $K_A^2 = 85^2 = 7225 = 17 \cdot 425 = 17 F_2$, violando $K_A^2 < 17 F_2$.
+
+\section{Paso 2: Puente algebraico y encajonamiento doble en $N_* = 17, m_G = 25$}
+
+Partimos de las tres ecuaciones exactas de la Secci\'on~8.42 en $N_* = 17, m_G = 25$:
+\[
+  (1)\; 25 G = 9 K_A^2 + L_A^2, \qquad (2)\; 25 G = 17 F^2 + 8 K_A^2, \qquad (3)\; G = \tilde u^2 + F^2.
+\]
+\begin{enumerate}
+  \item Restando $(2)$ de $(1)$ se elimina $25 G$ y resulta la identidad de suma de cuadrados:
+  \[
+    (9 K_A^2 + L_A^2) - (17 F^2 + 8 K_A^2) = 0 \implies K_A^2 + L_A^2 = 17 F^2.
+  \]
+  \item Sustituyendo $(3)$ en $(2)$ obtenemos $25 \tilde u^2 + 25 F^2 = 17 F^2 + 8 K_A^2$, y pasando $17 F^2$ al primer miembro:
+  \[
+    25 \tilde u^2 + 8 F^2 = 8 K_A^2.
+  \]
+  \item Reemplazando $K_A^2 = 17 F^2 - L_A^2$ en la identidad anterior:
+  \[
+    25 \tilde u^2 + 8 F^2 = 8 (17 F^2 - L_A^2) = 136 F^2 - 8 L_A^2 \implies 25 \tilde u^2 + 8 L_A^2 = 128 F^2.
+  \]
+\end{enumerate}
+Estas tres identidades constituyen el Motor~1 (\path{puente_identidad_conica_N17_mG25}).
+
+Supongamos ahora $\tilde u \ne 0$ y $L_A \ne 0$, de modo que $\tilde u^2 > 0$ y $L_A^2 > 0$. Entonces:
+\begin{itemize}
+  \item De $K_A^2 + L_A^2 = 17 F^2$ y $(2)$ se obtiene $25 G = 17 F^2 + 8(17 F^2 - L_A^2) = 153 F^2 - 8 L_A^2 < 153 F^2$. Aplicando el \textbf{Teorema \#767} con $F_2 = F^2$ se deduce $K_A^2 < 17 F^2$.
+  \item De $8 K_A^2 = 8 F^2 + 25 \tilde u^2$ y $\tilde u^2 > 0$ resulta $8 K_A^2 > 8 F^2$, luego $F^2 < K_A^2$.
+  \item Finalmente, $L_A^2 = 17 F^2 - K_A^2 < 17 F^2 - F^2 = 16 F^2$.
+\end{itemize}
+Queda as\'i certificado el encajonamiento completo (\path{encajonamiento_completo_N17_mG25}):
+\[
+  F^2 < K_A^2 < 17 F^2 \qquad \text{y} \qquad L_A^2 < 16 F^2.
+\]
+
+\section{Paso 3: Cascada $2$-\'adica y $3$-\'adica, c\'onica reducida y cota $F \ge 43$}
+
+Para comprender de d\'onde provienen las divisibilidades $96 \mid \tilde u$ y $4 \mid L_A$ de la Secci\'on~8.42 en el r\'egimen primitivo ($F$ impar y $3 \nmid F$, luego $F^2 \equiv 1 \pmod 8$ y $F^2 \equiv 1 \pmod 3$), aplicamos la cascada modular paso a paso sobre $25 \tilde u^2 + 8 L_A^2 = 128 F^2$:
+\begin{enumerate}
+  \item \textbf{Descenso $2$-\'adico hasta $32 \mid \tilde u$ y $4 \mid L_A$:}
+  \begin{itemize}
+    \item M\'odulo $8$: $25 \tilde u^2 \equiv \tilde u^2 \equiv 0 \pmod 8 \implies 4 \mid \tilde u$. Escribiendo $\tilde u = 4 u_1$ y dividiendo por $8$ queda $50 u_1^2 + L_A^2 = 16 F^2$.
+    \item M\'odulo $2$: $L_A$ es par ($L_A = 2 l_1$), dando $25 u_1^2 + 2 l_1^2 = 8 F^2$. De nuevo $2 \mid u_1$ ($u_1 = 2 u_2$), lo que da $50 u_2^2 + l_1^2 = 4 F^2$.
+    \item M\'odulo $2$: $l_1$ es par ($l_1 = 2 l_4$, es decir $L_A = 4 l_4$), dando $25 u_2^2 + 2 l_4^2 = 2 F^2$. De nuevo $2 \mid u_2$ ($u_2 = 2 u_3$), resultando $50 u_3^2 + l_4^2 = F^2$.
+    \item M\'odulo $8$: como $F^2 \equiv 1 \pmod 8$, si $u_3$ fuese impar tendr\'iamos $50 u_3^2 \equiv 2 \pmod 8$ y $l_4^2 \equiv 7 \pmod 8$, imposible. Luego $u_3 = 2 u_4$ ($\tilde u = 32 u_4$) y $200 u_4^2 + l_4^2 = F^2$.
+  \end{itemize}
+  \item \textbf{Descenso $3$-\'adico hasta $96 \mid \tilde u$:} reduciendo $200 u_4^2 + l_4^2 = F^2$ m\'odulo $3$ y usando $F^2 \equiv 1 \pmod 3$ resulta $2 u_4^2 + l_4^2 \equiv 1 \pmod 3$. Si $3 \nmid u_4$, entonces $u_4^2 \equiv 1 \pmod 3$ y $l_4^2 \equiv 2 \pmod 3$, imposible. Por tanto $3 \mid u_4$, esto es $u_4 = 3 u_{96}$ y $\tilde u = 96 u_{96}$.
+\end{enumerate}
+
+Con $\tilde u = 96 u_{96}$ y $L_A = 4 l_4$ ($u_{96} \ne 0$, $F \ge 0$), formalizamos la reducci\'on y el umbral en \path{conica_reducida_1800_y_cota_F43}:
+
+\begin{enumerate}
+  \item \textbf{Divisi\'on exacta por $128$:} calculamos
+  \[
+    25 \tilde u^2 = 25 \cdot 96^2 u_{96}^2 = 25 \cdot 9216 u_{96}^2 = 230\,400 u_{96}^2 = 128 \cdot 1800 u_{96}^2,
+  \]
+  \[
+    8 L_A^2 = 8 \cdot 4^2 l_4^2 = 8 \cdot 16 l_4^2 = 128 l_4^2.
+  \]
+  Sustituyendo en $25 \tilde u^2 + 8 L_A^2 = 128 F^2$ resulta $128 (1800 u_{96}^2 + l_4^2) = 128 F^2$. Cancelando $128 \ne 0$:
+  \[
+    1800 u_{96}^2 + l_4^2 = F^2.
+  \]
+  \item \textbf{Desigualdad estricta $1800 < F^2$:} como $u_{96} \ne 0$, tenemos $u_{96}^2 \ge 1$.
+  \begin{itemize}
+    \item Si $l_4 \ne 0$, entonces $l_4^2 \ge 1$, por lo que $F^2 = 1800 u_{96}^2 + l_4^2 \ge 1800 + 1 = 1801 > 1800$.
+    \item Si $l_4 = 0$, entonces $F^2 = 1800 u_{96}^2 \ge 1800$. Si fuese $F \le 42$, la monoton\'ia del cuadrado sobre $0 \le F \le 42$ dar\'ia $F^2 \le 42^2 = 1764 < 1800$, imposible; por tanto $F \ge 43$ y $F^2 \ge 43^2 = 1849 > 1800$.
+  \end{itemize}
+  \item \textbf{Cota entera $43 \le F$:} si fuese $F \le 42$, como $F \ge 0$ tendr\'iamos $F^2 \le 42^2 = 1764 < 1800$, contradiciendo $1800 < F^2$. Por lo tanto $F \ge 43$ (\path{conica_reducida_1800_y_cota_F43}).
+  \item \textbf{Cierre incondicional de $F = 25$:} tomando $F = 25 \ge 0$, la conclusi\'on $43 \le 25$ es absurda (\path{cierre_F25_mG25_767}).
+\end{enumerate}
+
+\section{Paso 4: Contraste exacto en SymPy 1.14.0 y saturaci\'on de $F = 43$}
+
+La verificaci\'on independiente en SymPy~1.14.0 confirma simult\'aneamente:
+\begin{itemize}
+  \item las tres identidades polinomiales exactas (residuo simb\'olico id\'enticamente cero);
+  \item la saturaci\'on del borde del Teorema~\#767 en $(G, K_A, L_A, F_2) = (2601, 85, 0, 425)$;
+  \item las primeras soluciones primitivas impares de la c\'onica reducida $1800 u_{96}^2 + l_4^2 = F^2$ con $u_{96} = 1$, demostrando que $F = 43$ es alcanzable exactamente ($1800 \cdot 1^2 + 7^2 = 1849 = 43^2$):
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|r|r|}
+\hline
+$u_{96}$ & $l_4$ & $F$ & $\tilde u = 96 u_{96}$ & $L_A = 4 l_4$ & Comprobaci\'on $1800 u_{96}^2 + l_4^2 = F^2$ \\
+\hline
+$1$ & $7$   & $43$  & $96$ & $28$   & $1800 + 49 = 1849 = 43^2$ \\
+$1$ & $41$  & $59$  & $96$ & $164$  & $1800 + 1681 = 3481 = 59^2$ \\
+$1$ & $223$ & $227$ & $96$ & $892$  & $1800 + 49\,729 = 51\,529 = 227^2$ \\
+$1$ & $449$ & $451$ & $96$ & $1796$ & $1800 + 201\,601 = 203\,401 = 451^2$ \\
+\hline
+\end{tabular}
+\tablacaption{Soluciones primitivas impares de $1800 u_{96}^2 + l_4^2 = F^2$ para $u_{96} = 1$ y $F \le 500$, verificadas en SymPy~1.14.0.}
+\end{center}
+
+Observe que para $F = 43$, la soluci\'on $(u_{96}, l_4) = (1, 7)$ da $L_A = 28$, $\tilde u = 96$, $G = 96^2 + 43^2 = 9216 + 1849 = 11\,065$, $25 G = 276\,625$, y $K_A^2 = 17 \cdot 43^2 - 28^2 = 31\,433 - 784 = 30\,649$ (que no es un cuadrado perfecto: $175^2 = 30\,625 < 30\,649 < 30\,976 = 176^2$, lo que ilustra adem\'as c\'omo la c\'onica reducida interact\'ua con la condici\'on de cuadrado de $K_A^2$).
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+La formalizaci\'on autocontenida en Lean~4.36.0 (sin dependencias externas) se distribuye en dos archivos:
+\begin{itemize}
+  \item \path{Teorema767CotaKAN17mG25.lean}: extracto puro del Teorema~\#767 (\path{cota_KA_sq_en_N17_mG25}).
+  \item \path{Teorema767CotaKAN17mG25Verificado.lean}: importa el extracto puro y certifica los seis motores estructurales junto con el Teorema Maestro \path{teorema_maestro_767}.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{5.5cm}|p{5.2cm}|p{3.9cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{cota_KA_sq_en_N17_mG25} & Teorema \#767: $K_A^2 < 17 F_2$ & \path{[propext, Choice, Quot]} \\
+\path{puente_identidad_conica_N17_mG25} & $K_A^2 + L_A^2 = 17 F^2$ y c\'onica $25 \tilde u^2 + 8 L_A^2 = 128 F^2$ & \path{[propext, Quot]} \\
+\path{encajonamiento_completo_N17_mG25} & $F^2 < K_A^2 < 17 F^2$ y $L_A^2 < 16 F^2$ & \path{[propext, Choice, Quot]} \\
+\path{conica_reducida_1800_y_cota_F43} & $1800 u_{96}^2 + l_4^2 = F^2$, $1800 < F^2$ y $43 \le F$ & \path{[propext, Choice, Quot]} \\
+\path{cierre_F25_mG25_767} & Exclusi\'on de $F = 25$ en $m_G = 25$ & \path{[propext, Choice, Quot]} \\
+\path{agudeza_y_necesidad_767} & Borde $(2601,85,0,425)$ y $1800 \cdot 1^2 + 7^2 = 43^2$ & $0$ axiomas \\
+\path{teorema_maestro_767} & S\'intesis unificada del paquete \#767 & \path{[propext, Choice, Quot]} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia completa de declaraciones y axiomas en Lean~4.36.0 (\path{Choice} abrevia \path{Classical.choice}; \path{Quot} abrevia \path{Quot.sound}).}
+\end{center}
+
+Ambos archivos compilaron en serie con Lean~4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) con \path{EXIT_CODE_EXTRACT = 0}, \path{EXIT_CODE_VERIFICADO = 0}, $0$ errores, $0$ advertencias, $0$~\path{sorry}, $0$~\path{sorryAx} y sin \path{native_decide}.
+
+\medskip
+\noindent\textbf{Cierre de alcance.}
+El Teorema~\#767 y los motores asociados establecen la cota estricta $K_A^2 < 17 F_2$, el encajonamiento $F^2 < K_A^2 < 17 F^2$, la c\'onica reducida $1800 u_{96}^2 + l_4^2 = F^2$ con el umbral \'optimo $F \ge 43$ y el cierre incondicional de $F = 25$ para $m_G = 25$ en $N_* = 17$. El cierre de $m_G = 25$ para $F \ge 43$, de $m_G = 1$, del Nivel~3 global y del problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos en el Proyecto MILO.
+
+\end{document}
